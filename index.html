@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccine Guide - ห้องตรวจพิเศษเด็ก 1</title>
+    <style>
+        :root {
+            --primary: #6ab0f3;
+            --info: #3498db;
+            --warning: #fbc531;
+            --danger: #eb4d4b;
+            --prep: #a29bfe;
+            --light-bg: rgba(255, 255, 255, 0.94);
+            --pastel-pink: #fff0f3;
+            --pastel-blue: #e3f2fd;
+        }
+
+        body { 
+            font-family: 'Sarabun', sans-serif; 
+            background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-pink) 100%);
+            background-attachment: fixed;
+            padding: 20px; 
+            color: #444; 
+        }
+
+        .container { 
+            background: var(--light-bg); 
+            padding: 30px; 
+            border-radius: 30px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+            max-width: 850px; 
+            margin: auto;
+            border: 6px solid #fff;
+        }
+
+        .header { text-align: center; border-bottom: 2px dashed var(--primary); padding-bottom: 20px; margin-bottom: 20px; }
+        .header h2 { margin: 0; color: var(--primary); font-size: 2.5rem; letter-spacing: 1px; }
+        
+        .general-prep {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e3f2fd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .general-prep h3 { color: var(--info); margin-top: 0; display: flex; align-items: center; gap: 10px; }
+        
+        .prep-content { font-size: 1rem; line-height: 1.7; }
+        .prep-list { margin: 15px 0; padding-left: 20px; }
+
+        .delay-warning-box {
+            background: #fff5f5;
+            color: #c0392b;
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px solid #ffd7d7;
+            font-size: 0.95rem;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .form-group { margin-bottom: 30px; text-align: center; }
+        label { display: block; margin-bottom: 12px; font-weight: bold; font-size: 1.2rem; color: #576574; }
+        select { 
+            width: 100%; padding: 18px; border-radius: 20px; border: 3px solid #d1e9ff; 
+            font-size: 1.1rem; cursor: pointer; background-color: white; text-align: center;
+        }
+
+        .special-note-card {
+            background: #fff9db;
+            border: 2px solid #fab005;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            color: #e67e22;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.5;
+            animation: pulse 2s infinite;
+        }
+
+        .vaccine-card { 
+            background: white; border-left: 10px solid var(--primary); padding: 25px; 
+            margin-bottom: 20px; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .optional-badge {
+            background: #ff78b0; color: white; padding: 4px 12px; border-radius: 8px;
+            font-size: 0.8rem; margin-bottom: 10px; display: inline-block; font-weight: bold;
+        }
+
+        .side-effect {
+            background: #fffef5; border: 2px dashed #ffeaa7; padding: 18px; 
+            margin-top: 15px; border-radius: 12px; font-size: 1rem; line-height: 1.6;
+        }
+
+        .note-special { color: #d63031; font-size: 0.95rem; margin-top: 8px; display: block; font-weight: bold; }
+        .badge { padding: 6px 16px; border-radius: 50px; color: white; font-size: 0.85rem; font-weight: bold; margin-left: 10px; }
+        .im { background: #ff9f43; } .sc { background: #1dd1a1; } .id { background: #54a0ff; } .po { background: #ff6b6b; }
+
+        .emergency-box {
+            background: #fffafb; border: 2px solid #ffdfe4; color: #c0392b; 
+            padding: 25px; border-radius: 20px; margin-top: 35px; display: none;
+        }
+
+        .footer-ref {
+            margin-top: 40px; padding-top: 15px; border-top: 1px solid #eee; 
+            font-size: 0.85rem; color: #95a5a6; text-align: center;
+        }
+
+        @keyframes slideIn { from { transform: translateY(15px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>💉 Vaccine Guide</h2>
+        <p>ห้องตรวจพิเศษเด็ก 1 โรงพยาบาลมหาราชนครเชียงใหม่</p>
+    </div>
+
+    <div class="general-prep">
+        <h3>📝 การเตรียมตัวก่อนรับวัคซีน</h3>
+        <div class="prep-content">
+            <ul class="prep-list">
+                <li><strong>สุขภาพ:</strong> เด็กต้องไม่มีไข้ ไม่เจ็บป่วยรุนแรง ในช่วง 1 สัปดาห์ก่อนรับวัคซีน</li>
+                <li><strong>การแต่งกาย:</strong> สวมชุดหลวมสบาย เพื่อความสะดวกในการฉีดต้นขาหรือแขน</li>
+                <li><strong>การทานอาหาร:</strong> ทานนมได้ปกติ <em>(ยกเว้นวัคซีนโรต้าควรงดนมก่อนและหลังหยอด 30 นาที)</em></li>
+                <li><strong>เอกสาร:</strong> โปรดนำสมุดบันทึกสุขภาพ (เล่มสีชมพู) มาด้วยทุกครั้ง</li>
+            </ul>
+            
+            <div class="delay-warning-box">
+                <strong>⚠️ ทำไมต้องเลื่อนนัดหากมีไข้ ไอ น้ำมูก?</strong><br>
+                เนื่องจากหากน้องเจ็บป่วยอยู่ ร่างกายจะสร้างภูมิคุ้มกันได้ไม่เต็มที่ และหากมีอาการไม่พึงประสงค์หลังฉีด (เช่น ไข้) จะทำให้แยกแยะได้ยากว่ามาจากอาการป่วยเดิม หรือมาจากผลข้างเคียงของวัคซีน จึงแนะนำให้รอจนกว่าจะหายดีอย่างน้อย 1-2 สัปดาห์ เพื่อความปลอดภัยและความชัดเจนในการสังเกตอาการค่ะ
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label for="ageSelector">เลือกช่วงอายุเพื่อดูรายการวัคซีน 👶🏻</label>
+        <select id="ageSelector" onchange="renderUI()">
+            <option value="">-- กรุณาเลือกช่วงอายุ --</option>
+            <option value="nb">แรกเกิด (Newborn)</option>
+            <option value="1m">1 เดือน</option>
+            <option value="2m">2 เดือน</option>
+            <option value="4m">4 เดือน</option>
+            <option value="6m">6 เดือน</option>
+            <option value="9m">9 เดือน</option>
+            <option value="12m">12 เดือน (1 ปี)</option>
+            <option value="15m">15 เดือน</option>
+            <option value="18m">18 เดือน (1 ปี 6 เดือน)</option>
+            <option value="2y">2 ปี</option>
+            <option value="4y">4 ปี</option>
+            <option value="optional">วัคซีนเสริม/ทางเลือก (Optional)</option>
+        </select>
+    </div>
+
+    <div id="specialArea"></div>
+    <div id="vaccineArea"></div>
+
+    <div id="emergencyBox" class="emergency-box">
+        <strong>🚨 อาการรุนแรงที่ต้องรีบมาโรงพยาบาลทันที:</strong>
+        <ul style="margin-top: 10px; line-height: 1.8;">
+            <li>หายใจลำบาก หอบเหนื่อย หรือมีเสียงวี๊ดในหน้าอก</li>
+            <li>ตัวบวม หน้าบวม หรือมีผื่นลมพิษขึ้นหนาตัว</li>
+            <li>ไข้สูงเกิน 40°C หรือมีอาการชัก</li>
+            <li>ร้องกวนไม่หยุดติดต่อกันนานเกินปกติ (&gt; 3 ชม.)</li>
+        </ul>
+    </div>
+
+    <div class="footer-ref">
+        <strong>แหล่งอ้างอิง:</strong><br>
+        สมาคมโรคติดเชื้อในเด็กแห่งประเทศไทย (PIDST) 2569<br>
+        ตารางสร้างเสริมภูมิคุ้มกันโรค กรมควบคุมโรค กระทรวงสาธารณสุข
+    </div>
+</div>
+
+<script>
+    const mmrSideEffects = 'หลังฉีด 5-12 วัน อาจมีไข้ต่ำๆ หรือมีผื่นแดงคล้ายหัดขึ้นเล็กน้อย (มักหายเองใน 2-3 วัน), ต่อมน้ำเหลืองหลังหูบวมโตชั่วคราว';
+    const mmrCare = 'เช็ดตัวลดไข้ และสังเกตผื่น หากมีอาการร่วมกับซึมลงควรพบแพทย์';
+
+    const vaccineData = {
+        'nb': {
+            list: [
+                { name: 'BCG (วัคซีนป้องกันวัณโรค)', tech: 'ID', side: 'ตุ่มแดง/หนองหลังฉีด 2-4 สัปดาห์', care: 'ใช้สำลีสะอาดชุบน้ำต้มสุกเช็ดรอบๆ ห้ามบ่งหนอง' },
+                { name: 'HB1 (วัคซีนตับอักเสบบี ครั้งที่ 1)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวมแดงบริเวณที่ฉีด', care: 'ประคบเย็น 24 ชม. แรก' }
+            ]
+        },
+        '1m': {
+            list: [
+                { name: 'HB2 (วัคซีนตับอักเสบบี ครั้งที่ 2)', tech: 'IM', side: 'ปวดบวมแดงเล็กน้อย', care: 'สังเกตไข้', specialNote: '⚠️ สำหรับกรณีมารดาเป็นพาหะตับอักเสบบี' }
+            ]
+        },
+        '2m': {
+            list: [
+                { name: 'DTwP-HB-Hib 1 (วัคซีนรวมคอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ ครั้งที่ 1)', tech: 'IM', side: 'ไข้สูงภายใน 24 ชม., ร้องกวน', care: 'ทานยาพาราฯ ลดไข้ตามน้ำหนักตัว' },
+                { name: 'IPV 1 (วัคซีนโปลิโอชนิดฉีด ครั้งที่ 1)', tech: 'IM', side: 'ปวดบวมแดงบริเวณที่ฉีด', care: 'ประคบเย็น' },
+                { name: 'Rota 1 (วัคซีนโรต้าชนิดหยอด ครั้งที่ 1)', tech: 'PO', side: 'ถ่ายเหลวเล็กน้อย', care: 'งดนมก่อน/หลังหยอด 30 นาที' },
+                { isOptional: true, name: 'IPD 1 (วัคซีนนิวโมค็อกคัส/ปอดอักเสบ เข็มที่ 1)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวมแดง', care: 'ป้องกันปอดอักเสบ/ติดเชื้อในกระแสเลือด' }
+            ]
+        },
+        '4m': {
+            list: [
+                { name: 'DTwP-HB-Hib 2 (วัคซีนรวมคอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ ครั้งที่ 2)', tech: 'IM', side: 'ไข้, ร้องกวน', care: 'สังเกตไข้และประคบเย็น' },
+                { name: 'IPV 2 (วัคซีนโปลิโอชนิดฉีด ครั้งที่ 2)', tech: 'IM', side: 'ปวดบวมแดง', care: 'ประคบเย็น' },
+                { name: 'Rota 2 (วัคซีนโรต้าชนิดหยอด ครั้งที่ 2)', tech: 'PO', side: 'ถ่ายเหลว', care: 'งดนมก่อน/หลังหยอด 30 นาที' },
+                { isOptional: true, name: 'IPD 2 (วัคซีนนิวโมค็อกคัส/ปอดอักเสบ เข็มที่ 2)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวม', care: 'สร้างภูมิคุ้มกันต่อเนื่อง' }
+            ]
+        },
+        '6m': {
+            list: [
+                { name: 'DTwP-HB-Hib 3 (วัคซีนรวมคอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ ครั้งที่ 3)', tech: 'IM', side: 'ไข้, ร้องกวน', care: 'สังเกตไข้' },
+                { name: 'OPV 3 (วัคซีนโปลิโอชนิดกิน ครั้งที่ 3)', tech: 'PO', side: 'ไม่มีอาการเด่นชัด', care: 'หยอดปากตามมาตรฐาน' },
+                { name: 'Rota 3 (วัคซีนโรต้าชนิดหยอด ครั้งที่ 3)', tech: 'PO', side: 'ถ่ายเหลวเล็กน้อย', care: 'เฉพาะชนิดหยอด 3 ครั้ง (งดนมก่อน/หลัง 30 นาที)', specialNote: '⚠️ ตรวจสอบชนิดวัคซีนเดิมก่อนหยอด' },
+                { isOptional: true, name: 'Influenza (วัคซีนไข้หวัดใหญ่ประจำปี)', tech: 'IM', side: 'ไข้ต่ำ ปวดเมื่อยตัว', care: 'ฉีดได้ตั้งแต่อายุ 6 เดือน โดยเข็มแรกต้องฉีด 2 ครั้ง ห่างกัน 1 เดือน', specialNote: '✅ แนะนำฉีดกระตุ้นปีละ 1 ครั้ง' },
+                { isOptional: true, name: 'EV71 (วัคซีนป้องกันโรคมือ เท้า ปาก)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวมแดงบริเวณที่ฉีด', care: 'ฉีดได้ตั้งแต่ 6 เดือน - 5 ปี (ฉีด 2 เข็ม ห่างกัน 1 เดือน)', specialNote: '✅ ป้องกันสายพันธุ์ EV71 ที่รุนแรง' },
+                { isOptional: true, name: 'IPD 3 (วัคซีนนิวโมค็อกคัส เข็มที่ 3)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวม', care: 'สร้างภูมิคุ้มกันครบชุดแรก' }
+            ]
+        },
+        '9m': {
+            special: '🩸 ขั้นตอนพิเศษ: โปรดเจาะเลือด CBC และ RC ก่อนพบแพทย์ <br>(เพื่อคัดกรองภาวะโลหิตจางและพาหะธาลัสซีเมีย)',
+            list: [
+                { name: 'JE 1 (วัคซีนไข้สมองอักเสบเจอี ครั้งที่ 1)', tech: 'SC', side: 'ไข้ต่ำ ปวดหัว', care: 'พักผ่อน ดื่มน้ำมากๆ' }
+            ]
+        },
+        '12m': {
+            list: [
+                { name: 'MMR 1 (วัคซีนรวมหัด-คางทูม-หัดเยอรมัน ครั้งที่ 1)', tech: 'SC', side: mmrSideEffects, care: mmrCare },
+                { isOptional: true, name: 'VZV 1 (วัคซีนป้องกันอีสุกอีใส ครั้งที่ 1)', tech: 'SC', side: 'ไข้ต่ำ อาจมีตุ่มใสเล็กน้อย', care: 'ป้องกันโรคอีสุกอีใส เริ่มฉีดได้ตั้งแต่ 1 ปี' }
+            ]
+        },
+        '15m': {
+            list: [
+                { isOptional: true, name: 'IPD 4 (วัคซีนนิวโมค็อกคัส เข็มกระตุ้น)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวม', care: 'วัคซีนเสริม (เข็มกระตุ้นตามนัด)' }
+            ]
+        },
+        '18m': {
+            list: [
+                { name: 'DTP กระตุ้น 1 (วัคซีนคอตีบ-บาดทะยัก-ไอกรน กระตุ้นเข็มที่ 1)', tech: 'IM', side: 'ไข้ ปวดบวมแดง', care: 'ประคบเย็นและทานยาลดไข้' },
+                { name: 'OPV กระตุ้น 1 (วัคซีนโปลิโอชนิดกิน กระตุ้นครั้งที่ 1)', tech: 'PO', side: 'ไม่มีอาการ', care: 'หยอดปากตามปกติ' },
+                { name: 'MMR 2 (วัคซีนรวมหัด-คางทูม-หัดเยอรมัน ครั้งที่ 2)', tech: 'SC', side: mmrSideEffects, care: mmrCare }
+            ]
+        },
+        '2y': {
+            list: [
+                { name: 'MMR 2 (วัคซีนรวมหัด-คางทูม-หัดเยอรมัน ครั้งที่ 2)', tech: 'SC', side: mmrSideEffects, care: mmrCare }
+            ]
+        },
+        '4y': {
+            special: '🩸 ขั้นตอนพิเศษ: โปรดเจาะเลือด CBC และ RC ก่อนพบแพทย์ <br>(เพื่อคัดกรองภาวะโลหิตจางและพาหะธาลัสซีเมีย)',
+            list: [
+                { name: 'DTP กระตุ้น 2 (วัคซีนคอตีบ-บาดทะยัก-ไอกรน กระตุ้นเข็มที่ 2)', tech: 'IM', side: 'ปวดบวมแดงที่แขนหรือขา', care: 'ประคบเย็นหากมีรอยบวมมาก' },
+                { name: 'OPV กระตุ้น 2 (วัคซีนโปลิโอชนิดกิน กระตุ้นครั้งที่ 2)', tech: 'PO', side: 'ไม่มีอาการเด่นชัด', care: 'หยอดปากตามมาตรฐาน' },
+                { isOptional: true, name: 'Dengue (วัคซีนป้องกันไข้เลือดออก)', tech: 'SC', side: 'ปวดบริเวณที่ฉีด ไข้ต่ำ', care: 'เริ่มฉีดได้ตั้งแต่ 4 ปี (ฉีด 2 ครั้ง ห่างกัน 3 เดือน)' }
+            ]
+        },
+        'optional': {
+            list: [
+                { isOptional: true, name: 'EV71 (วัคซีนป้องกันโรคมือ เท้า ปาก)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวม', care: 'ฉีด 2 เข็ม ห่างกัน 1 เดือน (สำหรับเด็ก 6 เดือน - 5 ปี)', specialNote: '✅ ป้องกันโรคมือเท้าปากสายพันธุ์รุนแรง' },
+                { isOptional: true, name: 'Influenza (วัคซีนไข้หวัดใหญ่)', tech: 'IM', side: 'ไข้ต่ำ', care: 'ฉีดได้ตั้งแต่อายุ 6 เดือน (เข็มแรกฉีด 2 ครั้งห่างกัน 1 เดือน)', specialNote: '✅ แนะนำฉีดทุกปี' },
+                { isOptional: true, name: 'Dengue (วัคซีนป้องกันไข้เลือดออก)', tech: 'SC', side: 'ปวด ไข้ต่ำ', care: 'ฉีด 2 ครั้ง ห่างกัน 3 เดือน', specialNote: '✅ เริ่มฉีดได้ตั้งแต่อายุ 4 ปี' },
+                { isOptional: true, name: 'IPD (วัคซีนนิวโมค็อกคัส/ปอดอักเสบ)', tech: 'IM', side: 'ไข้ต่ำ ปวดบวม', care: 'ฉีดที่อายุ 2, 4, 6 และ 15 เดือน', specialNote: '✅ เริ่มฉีดได้ตั้งแต่อายุ 2 เดือน' },
+                { isOptional: true, name: 'VZV (วัคซีนป้องกันอีสุกอีใส)', tech: 'SC', side: 'ไข้ต่ำ ผื่นห่างๆ', care: 'ฉีด 2 ครั้ง ห่างกันอย่างน้อย 3 เดือน', specialNote: '✅ เริ่มฉีดได้ตั้งแต่อายุ 1 ปี' }
+            ]
+        }
+    };
+
+    function renderUI() {
+        const age = document.getElementById('ageSelector').value;
+        const vaccineArea = document.getElementById('vaccineArea');
+        const specialArea = document.getElementById('specialArea');
+        const emergencyBox = document.getElementById('emergencyBox');
+
+        vaccineArea.innerHTML = '';
+        specialArea.innerHTML = '';
+
+        if (age && vaccineData[age]) {
+            if (vaccineData[age].special) {
+                specialArea.innerHTML = `<div class="special-note-card">📢 ${vaccineData[age].special}</div>`;
+            }
+
+            vaccineData[age].list.forEach(v => {
+                let optTag = v.isOptional ? `<div class="optional-badge">วัคซีนเสริม/ทางเลือก</div>` : '';
+                let specialNoteHtml = v.specialNote ? `<span class="note-special">${v.specialNote}</span>` : '';
+                vaccineArea.innerHTML += `
+                    <div class="vaccine-card">
+                        ${optTag}
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <strong style="font-size: 1.2rem; color: #2c3e50;">${v.name}</strong> 
+                            <span class="badge ${v.tech.toLowerCase()}">${v.tech}</span>
+                        </div>
+                        ${specialNoteHtml}
+                        <div class="side-effect">
+                            <strong>⚠️ อาการที่อาจพบ:</strong> ${v.side}<br>
+                            <strong>💡 การดูแล:</strong> ${v.care}
+                        </div>
+                    </div>
+                `;
+            });
+            emergencyBox.style.display = 'block';
+        } else {
+            emergencyBox.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
